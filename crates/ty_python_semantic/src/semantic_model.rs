@@ -170,9 +170,16 @@ impl<'db> SemanticModel<'db> {
     /// Resolve the given import made in this file to a Module
     pub fn resolve_module(&self, module: Option<&str>, level: u32) -> Option<Module<'db>> {
         let importing_file = self.file.as_importing_file(self.db);
-        let module_name =
-            ModuleName::from_identifier_parts(self.db, importing_file, module, level).ok()?;
-        resolve_module(self.db, importing_file, &module_name)
+        let name = module.and_then(ModuleName::new);
+        ty_module_resolver::resolve_import(
+            self.db,
+            importing_file,
+            name.as_ref(),
+            level,
+            ty_module_resolver::ModuleResolveMode::Typing,
+        )
+        .ok()
+        .flatten()
     }
 
     /// Returns completions for symbols available in a `import <CURSOR>` context.
