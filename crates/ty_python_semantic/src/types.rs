@@ -153,6 +153,7 @@ mod cycle_marker;
 mod cycle_widen;
 mod cyclic;
 mod dedicated;
+pub mod describe;
 mod diagnostic;
 mod dict;
 mod display;
